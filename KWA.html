@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricity Unit Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:400px;
+    background:#fff;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    color:#0f172a;
+    margin-bottom:20px;
+    font-size:24px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    color:#334155;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:2px solid #e2e8f0;
+    border-radius:12px;
+    font-size:16px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#3b82f6;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.result{
+    margin-top:20px;
+    display:none;
+}
+
+.card{
+    background:#f8fafc;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:10px;
+    border-left:5px solid #2563eb;
+}
+
+.card h3{
+    color:#475569;
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.card p{
+    color:#0f172a;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    margin-top:15px;
+    color:#64748b;
+    font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚡ Electricity Unit Calculator</h1>
+
+    <div class="input-group">
+        <label>Current (Ampere)</label>
+        <input type="number" id="amp" placeholder="Enter Amps">
+    </div>
+
+    <div class="input-group">
+        <label>Usage Hours Per Day</label>
+        <input type="number" id="hours" placeholder="Enter Hours">
+    </div>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result">
+        <div class="card">
+            <h3>Power Consumption</h3>
+            <p id="kw"></p>
+        </div>
+
+        <div class="card">
+            <h3>Units Per Day</h3>
+            <p id="dayUnits"></p>
+        </div>
+
+        <div class="card">
+            <h3>Units Per Month (30 Days)</h3>
+            <p id="monthUnits"></p>
+        </div>
+    </div>
+
+    <div class="footer">
+        Formula: kW = (220 × Ampere) ÷ 1000
+    </div>
+</div>
+
+<script>
+function calculate() {
+
+    let amp = parseFloat(document.getElementById('amp').value);
+    let hours = parseFloat(document.getElementById('hours').value);
+
+    if(isNaN(amp) || isNaN(hours) || amp <= 0 || hours <= 0){
+        alert("Please enter valid values.");
+        return;
+    }
+
+    // Power in kW
+    let kw = (220 * amp) / 1000;
+
+    // Units (kWh)
+    let unitsPerDay = kw * hours;
+    let unitsPerMonth = unitsPerDay * 30;
+
+    document.getElementById('kw').innerHTML =
+        kw.toFixed(2) + " kW";
+
+    document.getElementById('dayUnits').innerHTML =
+        unitsPerDay.toFixed(2) + " Units";
+
+    document.getElementById('monthUnits').innerHTML =
+        unitsPerMonth.toFixed(2) + " Units";
+
+    document.getElementById('result').style.display = "block";
+}
+</script>
+
+</body>
+</html>
